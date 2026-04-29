@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horror Story Builder: Final Defense Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="app-header">
+    <p class="eyebrow">Horror Story Builder</p>
+    <h1>Final Defense Simulator</h1>
+    <p class="subtitle">A visual-novel descent into thesis-defense dread.</p>
+  </header>
+  <main class="app-shell">
+    <section class="game-panel" aria-labelledby="scene-title">
+      <h2 id="scene-title" class="sr-only">Story Scene</h2>
+      <div class="status-row">
+        <p id="scene-status" class="scene-status" aria-live="polite">Awaiting entry.</p>
+      </div>
+      <section id="dialogue-box" class="dialogue-box" aria-live="polite" aria-atomic="true"></section>
+      <section id="choices-container" class="choices-container" aria-label="Choices"></section>
+      <section class="controls" aria-label="Game controls">
+        <button id="start-button" type="button" class="control-button primary-button">Start Game</button>
+        <button id="next-button" type="button" class="control-button" hidden disabled>Next</button>
+        <button id="retry-button" type="button" class="control-button" hidden disabled>Retry</button>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
