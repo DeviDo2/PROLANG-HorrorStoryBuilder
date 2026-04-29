@@ -238,6 +238,7 @@
 
   function startGame() {
     playButtonSound();
+    playMusic()
     showScene("start");
   }
 
@@ -271,7 +272,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
-  document.addEventListener("DOMContentLoaded", playMusic);
 
   window.__game__ = {
     getCurrentSceneId: function () {
