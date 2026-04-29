@@ -155,6 +155,7 @@
     nextButton.addEventListener(
       "click",
       function () {
+          playButtonSound();
         showScene(scene.next);
       },
       { once: true }
@@ -172,6 +173,7 @@
       button.addEventListener(
         "click",
         function () {
+          playButtonSound()
           handleChoice(choice);
         },
         { once: true }
@@ -228,13 +230,30 @@
   }
 
   function resetGame() {
+    playButtonSound();
     currentOutcome = null;
     clearEffects();
     showScene("start");
   }
 
   function startGame() {
+    playButtonSound();
     showScene("start");
+  }
+
+  const audio = new Audio("assets/bg_music.mp3");
+  audio.loop = true;
+  audio.volume = 0.2;
+
+
+  function playButtonSound(){
+    const buttonSoundEffect = new Audio("assets/paper.mp3");
+    buttonSoundEffect.volume = 1;
+    buttonSoundEffect.play()
+  }
+
+  function playMusic(){
+      audio.play();
   }
 
   function init() {
@@ -252,6 +271,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", playMusic);
 
   window.__game__ = {
     getCurrentSceneId: function () {
@@ -266,3 +286,4 @@
     story: story
   };
 })();
+
