@@ -18,25 +18,25 @@
     start: {
       id: "start",
       text: [
-        { speaker: "narrator", line: "The corridor outside the defense room smells like dust, formal wear, and panic." },
-        { speaker: "student", line: "My slides were fine last night. Why do they look like a confession now?" }
+        { speaker: "narrator", line: "The corridor outside the defense room smells like dust, formal wear, and panic." }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Start",
       next: "scene_panel"
     },
     scene_panel: {
       id: "scene_panel",
       text: [
-        { speaker: "narrator", line: "Three silhouettes wait behind a long table, faces half-lost in the projector glare." },
-        { speaker: "professor", line: "Begin. Convince us your study deserves to survive scrutiny." }
+        { speaker: "narrator", line: "Three silhouettes wait behind a long table, faces half-lost in the projector glare." }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Panel",
       next: "scene_pressure"
     },
     scene_pressure: {
       id: "scene_pressure",
       text: [
-        { speaker: "student", line: "Every heartbeat lands harder than the clicker in my hand." },
-        { speaker: "narrator", line: "A panelist leans forward, pen poised like a blade over your thesis printout." }
+        { speaker: "student", line: "Every heartbeat lands harder than the clicker in my hand." }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Pressure",
       next: "choice_1"
     },
     choice_1: {
@@ -44,6 +44,7 @@
       text: [
         { speaker: "professor", line: "Your results are weak on first reading. What will you defend first?" }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Choice",
       choices: [
         { label: "Explain the methodology and defend the data trail.", outcome: "good", next: "ending_triumph" },
         { label: "Blame the schedule, your groupmates, and bad luck.", outcome: "bad", next: "ending_despair" }
@@ -52,17 +53,17 @@
     ending_triumph: {
       id: "ending_triumph",
       text: [
-        { speaker: "student", line: "The method held because every decision was documented and reproducible." },
-        { speaker: "narrator", line: "The room stays cold, but the questions soften. You pass, shaking, but intact." }
+        { speaker: "student", line: "The method held because every decision was documented and reproducible." }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Triumph",
       ending: "good"
     },
     ending_despair: {
       id: "ending_despair",
       text: [
-        { speaker: "professor", line: "Excuses are not a defense. Neither is panic dressed as explanation." },
-        { speaker: "narrator", line: "The silence after your last sentence feels endless. Your thesis collapses in public." }
+        { speaker: "professor", line: "Excuses are not a defense. Neither is panic dressed as explanation." }
       ],
+      image: "https://dummyimage.com/800x200/222/fff&text=Despair",
       ending: "bad"
     }
   });
@@ -77,6 +78,7 @@
   let nextButton;
   let retryButton;
   let gamePanel;
+  let sceneImage;
 
   function validateStory(storyData) {
     const sceneIds = Object.keys(storyData);
@@ -195,6 +197,19 @@
     setButtonState(nextButton, false, true);
     setButtonState(retryButton, false, true);
 
+    // Reveal image and dialogue box if they were hidden
+    sceneImage.classList.remove("hidden");
+    dialogueBox.classList.remove("hidden");
+
+    // Update scene image
+    if (scene.image) {
+      sceneImage.src = scene.image;
+      sceneImage.alt = "Scene " + scene.id;
+    } else {
+      sceneImage.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+      sceneImage.alt = "";
+    }
+
     renderText(scene.text, Boolean(scene.ending));
 
     if (scene.choices) {
@@ -238,14 +253,14 @@
 
   function startGame() {
     playButtonSound();
-    playMusic()
+    playMusic();
+    document.querySelector('.app-header').classList.add('hidden'); // hide header
     showScene("start");
   }
 
   const audio = new Audio("assets/bg_music.mp3");
   audio.loop = true;
   audio.volume = 0.2;
-
 
   function playButtonSound(){
     const buttonSoundEffect = new Audio("assets/paper.mp3");
@@ -267,6 +282,7 @@
     nextButton = document.getElementById("next-button");
     retryButton = document.getElementById("retry-button");
     gamePanel = document.querySelector(".game-panel");
+    sceneImage = document.getElementById("scene-image");
 
     startButton.addEventListener("click", startGame, { once: true });
   }
@@ -286,4 +302,3 @@
     story: story
   };
 })();
-
