@@ -159,12 +159,28 @@ h1 {
   color: #d9d2c2;
 }
 
-.speaker-professor {
+.speaker-cold {
   color: #d48787;
 }
 
-.speaker-student {
-  color: #b4c0d0;
+.speaker-chill {
+  color: #87bfd4;
+}
+
+.speaker-quiet {
+  color: #a287d4;
+}
+
+.speaker-you {
+  color: #f3f8ff;
+}
+
+.speaker-nervous {
+  color: #ddc0a1;
+}
+
+.speaker-defensive{
+  color: #a8dda1;
 }
 
 .choices-container {
