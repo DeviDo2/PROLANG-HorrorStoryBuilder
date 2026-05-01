@@ -15,11 +15,12 @@
   </header>
   <main class="app-shell">
     <section class="game-panel" aria-labelledby="scene-title">
+     <img id="scene-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Scene illustration" class="scene-image hidden"/>
       <h2 id="scene-title" class="sr-only">Story Scene</h2>
       <div class="status-row">
         <p id="scene-status" class="scene-status" aria-live="polite">Awaiting entry.</p>
       </div>
-      <section id="dialogue-box" class="dialogue-box" aria-live="polite" aria-atomic="true"></section>
+      <section id="dialogue-box" class="dialogue-box hidden" aria-live="polite" aria-atomic="true"></section>
       <section id="choices-container" class="choices-container" aria-label="Choices"></section>
       <section class="controls" aria-label="Game controls">
         <button id="start-button" type="button" class="control-button primary-button">Start Game</button>
